@@ -1,0 +1,163 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <style>
+  :root {
+    --bg: #ffffff;
+    --text: #202124;
+    --item-bg: #f8f9fa;
+    --accent: #1a73e8;
+    --border: #e8eaed;
+    --danger: #d93025;
+    --success: #1e8e3e;
+    --warning: #f9ab00;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #202124;
+      --text: #e8eaed;
+      --item-bg: #303134;
+      --accent: #8ab4f8;
+      --border: #3c4043;
+      --danger: #f28b82;
+      --success: #81c995;
+      --warning: #fdd663;
+    }
+  }
+
+  body {
+    width: 350px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    margin: 0;
+    padding: 16px;
+  }
+
+  h3 {
+    margin: 0 0 16px 0;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+
+  input {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--item-bg);
+    color: var(--text);
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  input:focus {
+    border-color: var(--accent);
+  }
+
+  #list {
+    max-height: 380px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  /* Refined "Cell" Style */
+  .clip-item {
+    position: relative;
+    padding: 12px;
+    background: var(--item-bg);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: border-color 0.2s, background-color 0.2s; /* Removed transform transition */
+    border: 1px solid transparent;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* Hover state: Border only, no offset/shadow */
+  .clip-item:hover {
+    border-color: var(--accent);
+    background: var(--item-bg); /* Keeps background consistent */
+  }
+
+  .text-content {
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 13px;
+    margin-right: 12px;
+    line-height: 1.4;
+  }
+
+  .delete-btn {
+    color: var(--text);
+    font-size: 20px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    opacity: 0.3;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+  }
+
+  .delete-btn:hover {
+    opacity: 1;
+    background: rgba(217, 48, 37, 0.1);
+    color: var(--danger);
+  }
+
+  /* States */
+  .clip-item.copied {
+    border-color: var(--success) !important;
+    background-color: rgba(30, 142, 62, 0.05);
+  }
+
+  .footer {
+    margin-top: 16px;
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+  }
+
+  button.secondary {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border);
+    background: none;
+    color: var(--text);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+
+  button.secondary:hover {
+    background: rgba(217, 48, 37, 0.05);
+    color: var(--danger);
+    border-color: var(--danger);
+  }
+</style>
+  </head>
+  <body>
+    <h3>Clipboard History</h3>
+    <input type="text" id="searchInput" placeholder="Search clips..." />
+    <div id="list"></div>
+    <div class="footer">
+      <button id="clearBtn" class="secondary">Clear All History</button>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>
