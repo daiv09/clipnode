@@ -24,7 +24,7 @@
 
 1.  **Clone the repository**:
     ```bash
-    git clone [https://github.com/DaiwiikHarihar/ClipNode.git](https://github.com/DaiwiikHarihar/ClipNode.git)
+    git clone https://github.com/DaiwiikHarihar/ClipNode.git
     ```
 2.  **Open Chrome Extensions**: Navigate to `chrome://extensions/` in your browser.
 3.  **Enable Developer Mode**: Toggle the switch in the top right corner.
@@ -45,11 +45,11 @@
 └── logo.png         # Extension icon
 ```
 
-##  Contributing
+## 🤝 Contributing
 
 Contributions are welcome! If you have suggestions for new features or improvements, feel free to open an issue or submit a pull request.
 
-## License
+## 📄 License
 This project is licensed under the MIT License.
 
 **Developed** by <u>Daiwiik Harihar</u> ***Full-Stack Developer | AI Research Intern***
